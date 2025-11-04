@@ -1,0 +1,973 @@
+/* General Styles */
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Secondary Header */
+.secondary-header {
+    background: #003366;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    position: relative;
+    z-index: 1100;
+    transition: top 0.3s ease;
+}
+
+.quick-links,
+.social-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-links a,
+.social-media a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+}
+
+.search-bar a {
+    background: #0077cc;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 0 4px 4px 0;
+    text-decoration: none;
+}
+
+.social-media a {
+    width: 30px;
+    height: 30px;
+    background: #ff6600;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Main Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 70px;
+}
+
+.logo h2 {
+    color: #004080;
+    font-size: 2.0rem;
+}
+
+/* Desktop Navigation */
+.desktop-menu {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+}
+
+.desktop-menu>li {
+    position: relative;
+}
+
+.desktop-menu a {
+    color: #003366;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.desktop-menu a:hover {
+    background: #f0f8ff;
+}
+
+.desktop-menu .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 220px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.desktop-menu li:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.submenu li:last-child {
+    border-bottom: none;
+}
+
+.submenu a {
+    padding: 10px 20px;
+    color: #333;
+}
+
+.submenu a:hover {
+    background: #e6f2ff;
+    color: #004080;
+}
+
+/* Mobile Navigation */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #003366;
+    cursor: pointer;
+}
+
+
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 85%;
+    max-width: 350px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    z-index: 1200;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+
+
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.close-menu-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #09549e;
+    cursor: pointer;
+}
+
+.mobile-nav {
+    list-style: none;
+    padding: 20px;
+}
+
+.mobile-nav li {
+    margin-bottom: 10px;
+}
+
+.mobile-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: #003366;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.mobile-nav .submenu-trigger {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.mobile-submenu {
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding-left: 15px;
+}
+
+.mobile-submenu.active {
+    max-height: 1000px;
+}
+
+.mobile-submenu a {
+    padding: 10px 0;
+    color: #555;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.menu-overlay.active {
+    opacity: 2;
+    visibility: visible;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .logo h2 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .secondary-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .quick-links,
+    .social-media {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .search-bar {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .desktop-menu {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .logo h2 {
+        font-size: 2.1rem;
+    }
+}
+
+
+/* MAIN BANNER */
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --container: 120rem;
+    --m-auto: 0 auto;
+    --white: #fff;
+    --bg: rgb(238, 238, 241);
+    --arrow-bg: rgb(254, 254, 254);
+    --dot: rgb(206, 206, 206);
+    --dot-active: rgb(135, 89, 214);
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    font-size: 1.6rem;
+}
+
+.hero-slider {
+    max-width: var(--container);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 51rem;
+    /* Desktop height */
+    position: relative;
+    margin: 3rem auto;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--arrow-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.arrow ion-icon {
+    font-size: 2.5rem;
+}
+
+.prev {
+    left: 2rem;
+}
+
+.next {
+    right: 2rem;
+}
+
+.slider-container {
+    max-width: var(--container);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    height: 100%;
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    width: 100%;
+    flex-shrink: 0;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.text-container {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    max-width: 80%;
+    z-index: 10;
+}
+
+.slider-controler {
+    margin-top: 1rem;
+}
+
+.slider-controler .dot {
+    display: inline-block;
+    text-decoration: none;
+    width: 1rem;
+    height: 1rem;
+    background: var(--dot);
+    border-radius: 1rem;
+    margin: 0 0.5rem;
+    transition: all 0.5s ease-in-out;
+    cursor: pointer;
+}
+
+.dot.active {
+    width: 2.7rem;
+    background: var(--dot-active);
+    transition: all 0.5s ease-in-out;
+}
+
+/* Desktop default - maintain full height and width */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+}
+
+/* MOBILE VIEW — Fixed 16:9 Aspect Ratio */
+@media (max-width: 768px) {
+
+    .hero-slider,
+    .slider-container,
+    .slide {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: relative;
+    }
+}
+
+
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f7fa;
+    color: #333;
+    transition: background 0.4s, color 0.4s;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 150px;
+    right: 10px;
+    background: #007BFF;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.activities-section {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 60px 20px 20px;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.activity-image {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+}
+
+.activity-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 2s ease;
+}
+
+.activity-image img.zoom {
+    transform: scale(1.05);
+}
+
+.activity-timeline {
+    flex: 2;
+    min-width: 300px;
+    padding: 20px;
+}
+
+.timeline-item {
+    background: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-left: 5px solid #007BFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.8s ease;
+    border-radius: 8px;
+}
+
+.timeline-item h3 {
+    margin: 0 0 10px;
+    color: #007BFF;
+}
+
+.timeline-item p {
+    margin: 0 0 10px;
+}
+
+.timeline-item.in-view {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.read-more {
+    background: #007BFF;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+    display: block;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-btn {
+    color: #333;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-gallery {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.modal-gallery .gallery-img {
+    width: 100px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.modal-gallery .gallery-img:hover {
+    transform: scale(1.1);
+}
+
+.dark-mode .gallery-img {
+    border: 2px solid #00c0ff;
+}
+
+/* Dark mode */
+.dark-mode {
+    background: #1a1a1a;
+    color: #eee;
+}
+
+.dark-mode .timeline-item {
+    background: #2a2a2a;
+    border-left-color: #00c0ff;
+}
+
+.dark-mode .read-more,
+.dark-mode #theme-toggle {
+    background: #00c0ff;
+}
+
+.dark-mode .modal-content {
+    background: #333;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .activities-section {
+        flex-direction: column;
+    }
+
+    .activity-image,
+    .activity-timeline {
+        width: 100%;
+    }
+}
+
+/* Lightbox Styles */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00c0ff;
+    transition: transform 0.3s ease;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    z-index: 1300;
+}
+
+/* **********************FOOTER************************* */
+.footer-area {
+    margin-top: 100px;
+    padding: 100px 0;
+    background: #062f68;
+
+    color: #fff;
+    position: relative;
+    text-align: left;
+    /* Center align content for smaller screens */
+}
+
+.main {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+
+}
+
+.footer {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+
+.single-footer {
+    width: 230px;
+}
+
+.single-footer:first-child {
+    width: 400px;
+}
+
+.single-footer h4 {
+
+    font-size: 22px;
+    margin-bottom: 20px;
+
+}
+
+.footer-social a {
+    color: #fff;
+    border: 1px solid #fff;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.single-footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.single-footer ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.single-footer ul li a {
+    color: #fff;
+    text-transform: capitalize;
+    text-decoration: none;
+    position: relative;
+    /* Add this line */
+    padding-left: 20px;
+    /* Add this to make space for the icon */
+}
+
+.single-footer ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Style for the powered by text */
+.copy .powered-by {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #fff;
+    text-align: center;
+}
+
+.copy .powered-by a {
+    color: #ffab00;
+    /* Customize the link color */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.copy .powered-by a:hover {
+    color: #f39c12;
+    /* Hover effect color */
+}
+
+.copy {
+    text-align: center;
+    text-transform: capitalize;
+    margin-top: 50px;
+}
+
+/* Center the school logo */
+.logo-footer {
+    width: 230px;
+    /* Same width as other sections */
+    text-align: center;
+    margin: 0 auto;
+    /* Centers the logo horizontally */
+}
+
+.footer-logo {
+    max-width: 180px;
+    /* Adjust the size if needed */
+    width: 100%;
+    height: auto;
+}
+
+/* Center the social media icons */
+.footer-social-container {
+    display: flex;
+    justify-content: center;
+    /* Center the social media icons */
+    align-items: center;
+    margin-top: 30px;
+    /* Add margin for spacing if needed */
+}
+
+.footer-social {
+    text-align: center;
+    /* Ensures social icons are centered inside the container */
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 992px) {
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        /* Center all footer content */
+    }
+
+    .single-footer {
+        width: 100%;
+        text-align: left;
+        /* Center the text on mobile */
+    }
+
+    /* Center the logo and social icons on mobile */
+    .logo-footer,
+    .footer-social-container {
+        width: 100%;
+        /* Take full width on mobile */
+        text-align: center;
+        /* Align content to the center */
+    }
+
+    .footer-logo {
+        max-width: 150px;
+        /* Make logo smaller on mobile */
+    }
+
+    .footer-social a {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+    }
+
+    /* Shift h4 to the right on mobile */
+    .single-footer h4 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        padding-left: 50px;
+        /* Add padding to shift h4 slightly to the right */
+        text-align: left;
+        /* Ensure text aligns left */
+    }
+}
+
+
+/* Optional: Logo size adjustment for smaller screens */
+@media (max-width: 576px) {
+    .footer-logo {
+        max-width: 120px;
+        /* Even smaller logo on extra small screens */
+    }
+}
+
+/* Style for the logo image with a round circle */
+.logo-footer img {
+    width: 150px;
+    /* Adjust the size of the logo */
+    height: 150px;
+    /* Keep the height equal to width for a perfect circle */
+    object-fit: cover;
+    /* Ensure the image fits within the circle */
+    border-radius: 50%;
+    /* Creates the circular shape */
+    border: 5px solid #fff;
+    /* Add a white border around the logo */
+    padding: 10px;
+    /* Optional: Adds space between the logo and the border */
+    transition: all 0.3s ease;
+    /* Smooth transition for hover effect */
+}
+
+/* Hover effect for the logo */
+.logo-footer img:hover {
+    transform: scale(1.1);
+    /* Slightly enlarge the logo on hover */
+    border-color: #ffab00;
+    /* Change border color on hover (you can customize the color) */
+}
+
+/* Mobile View Adjustments */
+@media (max-width: 992px) {
+    .logo-footer img {
+        width: 120px;
+        /* Adjust logo size for mobile */
+        height: 120px;
+        /* Keep it square for a perfect circle */
+        padding: 8px;
+        /* Adjust padding for mobile */
+    }
+
+    .footer-social-container {
+        flex-direction: column;
+        /* Stack the social icons vertically on mobile */
+        margin-top: 15px;
+        /* Add space between logo and icons */
+    }
+
+    .footer-social a {
+        width: 35px;
+        /* Adjust icon size */
+        height: 35px;
+        line-height: 35px;
+    }
+}
+
+/* Style for Scroll-to-Top Button */
+#scrollTopBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 50px;
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    font-size: 24px;
+    text-align: center;
+    line-height: 50px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.3s ease-in-out;
+}
+
+#scrollTopBtn:hover {
+    background-color: #0056b3;
+}
